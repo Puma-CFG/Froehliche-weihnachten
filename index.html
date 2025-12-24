@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fröhliche Weihnachten</title>
+  <style>
+    :root {
+      --bg1: #0b1b3a;
+      --bg2: #0a3d2e;
+      --card: rgba(255,255,255,.14);
+      --stroke: rgba(255,255,255,.22);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+      color: #fff;
+      overflow: hidden;
+      background: radial-gradient(1200px 800px at 30% 20%, rgba(255,255,255,.10), transparent 55%),
+                  radial-gradient(900px 700px at 75% 80%, rgba(255,255,255,.08), transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    /* Hintergrund: Santa SVG + sanfte Vignette */
+    .bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1200px 900px at 50% 50%, rgba(0,0,0,.10), rgba(0,0,0,.55)),
+        url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>\
+  <defs>\
+    <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>\
+      <stop offset='0' stop-color='%23ffffff' stop-opacity='.18'/>\
+      <stop offset='1' stop-color='%23ffffff' stop-opacity='.05'/>\
+    </linearGradient>\
+    <filter id='blur' x='-30%' y='-30%' width='160%' height='160%'>\
+      <feGaussianBlur stdDeviation='7'/>\
+    </filter>\
+  </defs>\
+  <rect width='1600' height='900' fill='none'/>\
+  <!-- große, weiche Silhouette vom Weihnachtsmann -->\
+  <g transform='translate(980 120) scale(1.05)' opacity='.9' filter='url(%23blur)'>\
+    <!-- Sack -->\
+    <path d='M-40 260 C 10 180, 160 170, 220 240 C 280 320, 210 480, 70 520 C -70 560, -120 380, -40 260 Z' fill='url(%23g)'/>\
+    <!-- Körper -->\
+    <path d='M-250 520 C -260 390, -150 300, 0 300 C 150 300, 260 390, 250 520 C 240 640, 140 720, 0 720 C -140 720, -240 640, -250 520 Z' fill='url(%23g)'/>\
+    <!-- Kopf -->\
+    <circle cx='0' cy='200' r='120' fill='url(%23g)'/>\
+    <!-- Mütze -->\
+    <path d='M-130 165 C -70 40, 110 30, 150 160 C 80 120, -60 120, -130 165 Z' fill='url(%23g)'/>\
+    <circle cx='165' cy='155' r='26' fill='url(%23g)'/>\
+    <!-- Bart -->\
+    <path d='M-90 230 C -70 330, -10 360, 0 360 C 10 360, 70 330, 90 230 C 60 270, 35 290, 0 290 C -35 290, -60 270, -90 230 Z' fill='url(%23g)' opacity='.9'/>\
+  </g>\
+  <!-- ein paar Sterne/Highlights -->\
+  <g fill='%23ffffff' opacity='.25'>\
+    <circle cx='220' cy='160' r='2'/>\
+    <circle cx='320' cy='120' r='1.6'/>\
+    <circle cx='420' cy='200' r='1.8'/>\
+    <circle cx='520' cy='140' r='1.4'/>\
+    <circle cx='680' cy='220' r='1.5'/>\
+    <circle cx='760' cy='130' r='1.2'/>\
+  </g>\
+</svg>");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    /* Schnee-Partikel */
+    .snow, .snow::before, .snow::after {
+      content: "";
+      position: absolute;
+      inset: -200px;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(2px 2px at 80px 90px, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1.5px 1.5px at 140px 60px, rgba(255,255,255,.65), transparent 60%),
+        radial-gradient(2px 2px at 200px 120px, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(1.5px 1.5px at 260px 40px, rgba(255,255,255,.6), transparent 60%);
+      background-size: 280px 180px;
+      animation: fall 14s linear infinite;
+      opacity: .35;
+    }
+    .snow::before { animation-duration: 18s; opacity: .28; transform: translateY(-80px); }
+    .snow::after  { animation-duration: 22s; opacity: .22; transform: translateY(-140px); }
+
+    @keyframes fall {
+      from { transform: translateY(-120px); }
+      to   { transform: translateY(520px); }
+    }
+
+    .wrap {
+      position: relative;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .card {
+      max-width: 920px;
+      width: min(920px, 100%);
+      padding: clamp(22px, 5vw, 44px);
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, 54px);
+      line-height: 1.06;
+      letter-spacing: .2px;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .sub {
+      margin-top: 14px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      opacity: .92;
+    }
+
+    .heart {
+      display: inline-block;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.35));
+      transform: translateY(2px);
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 14px;
+      opacity: .75;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="snow"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Weihnachtsgruß">
+      <h1>Fröhliche Weihnachten Baby<br/>ich liebe dich <span class="heart">❤️</span></h1>
+      <div class="sub">🎄✨ 🎅 ❄️</div>
+      <div class="footer">Öffne diese Seite einfach im Browser – fertig.</div>
+    </section>
+  </main>
+</body>
+</html>
